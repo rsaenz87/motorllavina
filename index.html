@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Motor Llavina · Home</title>
+<script>document.documentElement.classList.remove('no-js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="css/llavina.css">
+</head>
+<body>
+
+<!--
+  Convenciones para Elementor
+  · <section class="ll-sec">  → Contenedor a ancho completo (padding lateral 100 px).
+  · <div class="ll-boxed">    → Contenedor interior "en caja", ancho de contenido 1240 px.
+  · Clases ll-* de animación → Avanzado > Clases CSS (las usa js/llavina-animaciones.js; ver su cabecera).
+  · .ll-deco → widget Imagen con Posición: Absoluta.
+  · Header, Footer y cortina de entrada → Theme Builder.
+-->
+
+<!-- CORTINA DE ENTRADA · widget HTML en la plantilla del encabezado -->
+<div class="ll-loader" aria-hidden="true">
+  <div class="ll-loader__marca"><img src="assets/monograma.svg" alt=""><span class="ll-label">Desde 1980</span></div>
+  <span class="ll-loader__linea"></span>
+</div>
+
+<!-- HEADER · Theme Builder > Encabezado. Clase: ll-header -->
+<header class="ll-header">
+  <a class="ll-logo" href="#top" aria-label="Motor Llavina, inicio"><img src="assets/logo.png" alt="Llavina"></a>
+  <nav class="ll-menu" aria-label="Principal">
+    <a class="ll-menu__item ll-label" href="#historia">Nuestra historia</a>
+    <a class="ll-menu__item ll-label" href="#equipo">El equipo</a>
+    <a class="ll-menu__item ll-label" href="#centros">Nuestros centros</a>
+    <span class="ll-menu__sep" aria-hidden="true"></span>
+    <a class="ll-menu__item ll-label" href="#">Toyota <img src="assets/flecha.svg" alt=""></a>
+    <a class="ll-menu__item ll-label" href="#">Lexus <img src="assets/flecha.svg" alt=""></a>
+    <a class="ll-hablamos ll-magnetic" href="#asesor"><span class="ll-hablamos__ico"><img src="assets/monograma.svg" alt=""></span>¿Hablamos?</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- 01 HERO · contenedor sticky (telón) con vídeo de fondo.
+       Elementor: Contenedor > Estilo > Fondo > Vídeo (autoalojado MP4, "Reproducir una vez" desactivado) + imagen de respaldo. -->
+  <section class="ll-hero ll-sec" aria-label="Portada">
+    <div class="ll-hero__media">
+      <video autoplay muted loop playsinline preload="auto" poster="video/hero-poster.jpg" aria-hidden="true">
+        <source src="video/hero.webm" type="video/webm">
+        <source src="video/hero.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="ll-hero__dim"></div>
+    <div class="ll-hero__content">
+      <div class="ll-hero__left">
+        <span class="ll-tag ll-label ll-anim-tag">Grupo Llavina · Barcelona y Vallès</span>
+        <h1 class="ll-split">Desde 1980,<br><em>Mobility for all.</em></h1>
+      </div>
+      <div class="ll-hero__right ll-hero-intro">
+        <p>Somos un grupo familiar que siempre ha apostado por el talento local. En 2010 decidimos dedicarnos solo a Toyota y Lexus, y hoy cubrimos cualquier necesidad de movilidad con nuestras dos marcas.</p>
+        <a class="ll-btn ll-btn--enlace" href="#historia">Conoce la historia <span class="ll-flecha">→</span></a>
+      </div>
+    </div>
+    <a class="ll-scroll" href="#sobre" aria-label="Bajar"><span></span></a>
+  </section>
+
+  <!-- 02 INTRO · el párrafo se "tiñe" palabra a palabra con el scroll (clase ll-text-scrub) -->
+  <section class="ll-intro ll-sec" id="sobre">
+    <div class="ll-boxed">
+      <p class="ll-label ll-anim-up">Sobre llavina</p>
+      <p class="ll-h2 ll-text-scrub">Somos Llavina, una empresa familiar de Barcelona que lleva tres generaciones <em>al servicio de sus clientes.</em></p>
+    </div>
+  </section>
+
+  <!-- 03 CIFRAS -->
+  <section class="ll-cifras ll-sec" aria-label="Cifras">
+    <div class="ll-deco ll-deco--abstract"><img src="assets/bg-abstract.png" alt=""></div>
+    <div class="ll-deco ll-deco--ll ll-drift"><img src="assets/ll-grande.svg" alt=""></div>
+    <div class="ll-boxed ll-anim-stagger">
+      <div class="ll-contador"><div class="ll-contador__cifra"><small>+</small><span class="ll-counter">150.000</span></div><p class="ll-label">Vehículos entregados</p></div>
+      <div class="ll-contador"><div class="ll-contador__cifra"><small>+</small><span class="ll-counter">85.000</span></div><p class="ll-label">Clientes</p></div>
+      <div class="ll-contador"><div class="ll-contador__cifra"><span class="ll-counter">46</span></div><p class="ll-label">Años desde 1980</p></div>
+      <div class="ll-contador"><div class="ll-contador__cifra"><span class="ll-counter">340</span></div><p class="ll-label">Empleados</p></div>
+    </div>
+  </section>
+
+  <!-- 04 UNIVERSOS · tarjetas con imagen de fondo; acordeón al pasar el ratón (CSS) y entrada con máscara (ll-anim-reveal) -->
+  <section class="ll-universos ll-sec" id="marcas">
+    <div class="ll-deco ll-deco--abstract"><img src="assets/bg-abstract.png" alt=""></div>
+    <div class="ll-boxed">
+      <div class="ll-cabecera">
+        <div class="ll-cabecera__txt">
+          <span class="ll-tag ll-label ll-anim-tag">nuestros universos</span>
+          <h2 class="ll-h2 ll-split">Dos marcas, <em>una misma filosofía</em> de trabajo.</h2>
+        </div>
+      </div>
+      <div class="ll-universos__fila">
+        <article class="ll-universo ll-universo--toyota ll-anim-reveal">
+          <h3>Toyota</h3>
+          <p>Mobility for all: híbridos, urbanos, profesionales, taxis y flotas. La gama que cubre cualquier necesidad.</p>
+          <hr>
+          <div class="ll-universo__links">
+            <a class="ll-btn" href="#">Explorar particulares <span class="ll-flecha">→</span></a>
+            <a class="ll-btn" href="#">Explorar empresas <span class="ll-flecha">→</span></a>
+          </div>
+        </article>
+        <article class="ll-universo ll-universo--lexus ll-anim-reveal">
+          <h3>Lexus</h3>
+          <p>El primer Lexus de Catalunya, desde 1994. Omotenashi: la hospitalidad japonesa aplicada al lujo.</p>
+          <hr>
+          <div class="ll-universo__links">
+            <a class="ll-btn" href="#">Explorar particulares <span class="ll-flecha">→</span></a>
+            <a class="ll-btn" href="#">Explorar empresas <span class="ll-flecha">→</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 HISTORIA · filas del Figma; cada hito (clase ll-hito) es sticky: aparecen de uno en uno -->
+  <section class="ll-historia ll-sec" id="historia">
+    <div class="ll-deco ll-deco--abstract ll-deco--a"><img src="assets/bg-abstract.png" alt=""></div>
+    <div class="ll-deco ll-deco--abstract ll-deco--b"><img src="assets/bg-abstract.png" alt=""></div>
+    <div class="ll-boxed">
+      <div class="ll-historia__head">
+        <span class="ll-tag ll-label ll-anim-tag">nuestra historia</span>
+        <h2 class="ll-h2 ll-split">46 años, tres generaciones, una misma pasión.</h2>
+      </div>
+      <div class="ll-hitos">
+        <article class="ll-hito">
+          <p class="ll-hito__anyo">1980</p><img class="ll-hito__punto" src="assets/punto.svg" alt="">
+          <div class="ll-hito__txt"><h3>Nace el grupo Llavina</h3><p>Fundación del grupo como agencia automovilística.</p></div>
+          <div class="ll-hito__foto"><img src="assets/hito-1980.jpg" alt=""></div>
+        </article>
+        <article class="ll-hito">
+          <p class="ll-hito__anyo">1994</p><img class="ll-hito__punto" src="assets/punto.svg" alt="">
+          <div class="ll-hito__txt"><h3>El primer Lexus de Catalunya</h3><p>Inauguramos el primer centro en cataluña de Lexus en Barcelona.</p></div>
+          <div class="ll-hito__foto"><img src="assets/hito-1994.jpg" alt=""></div>
+        </article>
+        <article class="ll-hito">
+          <p class="ll-hito__anyo">2010</p><img class="ll-hito__punto" src="assets/punto.svg" alt="">
+          <div class="ll-hito__txt"><h3>Foco en las marcas Toyota y Lexus</h3><p>Dejamos el resto de marcas para centrar el 100 % de nuestros recursos en dos.</p></div>
+          <div class="ll-hito__foto"><img src="assets/hito-2010.jpg" alt=""></div>
+        </article>
+        <article class="ll-hito">
+          <p class="ll-hito__anyo">2014</p><img class="ll-hito__punto" src="assets/punto.svg" alt="">
+          <div class="ll-hito__txt"><h3>Consolidación metropolitana de Toyota en calle París</h3><p>7.000 m² en pleno centro de Barcelona.</p></div>
+          <div class="ll-hito__foto"><img src="assets/hito-2014.jpg" alt=""></div>
+        </article>
+        <article class="ll-hito">
+          <p class="ll-hito__anyo">2026</p><img class="ll-hito__punto" src="assets/punto.svg" alt="">
+          <div class="ll-hito__txt"><h3>9 centros, más de 340 personas</h3><p>Un legado familiar bajo un modelo de gestión corporativa de alto rendimiento.</p></div>
+          <div class="ll-hito__foto"><img src="assets/hito-2026.jpg" alt=""></div>
+        </article>
+      </div>
+      <a class="ll-btn ll-btn--secundario ll-magnetic ll-anim-up" href="#">Descubre el resto de nuestra historia <span class="ll-flecha">→</span></a>
+    </div>
+  </section>
+
+  <!-- 06 PERSONAS · retratos con máscara de entrada (solo al aparecer) -->
+  <section class="ll-personas ll-sec" id="equipo">
+    <div class="ll-boxed">
+      <div class="ll-cabecera">
+        <div class="ll-cabecera__txt">
+          <span class="ll-tag ll-label ll-anim-tag">Nuestro equipo</span>
+          <h2 class="ll-h2 ll-split">Las personas <em>detrás de cada coche</em>.</h2>
+        </div>
+        <a class="ll-btn ll-btn--enlace ll-anim-up" href="#">Conoce al equipo <span class="ll-flecha">→</span></a>
+      </div>
+      <div class="ll-personas__fila">
+        <article class="ll-persona">
+          <a class="ll-persona__video ll-anim-reveal" href="#" style="background-image:url('assets/persona-1.jpg')"><span class="ll-persona__play"><img src="assets/play.svg" alt=""><span class="ll-btn-txt">Ver vídeo</span></span></a>
+          <p class="ll-persona__dato">Dato importante</p>
+          <p class="ll-persona__nombre">Nombre y apellido</p>
+          <p class="ll-label">Cargo · Centro</p>
+          <p class="ll-persona__frase">«Frase corta sobre lo que significa Llavina para la persona»</p>
+        </article>
+        <article class="ll-persona">
+          <a class="ll-persona__video ll-anim-reveal" href="#" style="background-image:url('assets/persona-2.jpg')"><span class="ll-persona__play"><img src="assets/play.svg" alt=""><span class="ll-btn-txt">Ver vídeo</span></span></a>
+          <p class="ll-persona__dato">3.ª generación</p>
+          <p class="ll-persona__nombre">Oriol Llavina</p>
+          <p class="ll-label">Finance &amp; Operations</p>
+          <p class="ll-persona__frase">«Frase corta sobre lo que significa Llavina para la persona»</p>
+        </article>
+        <article class="ll-persona">
+          <a class="ll-persona__video ll-anim-reveal" href="#" style="background-image:url('assets/persona-3.jpg')"><span class="ll-persona__play"><img src="assets/play.svg" alt=""><span class="ll-btn-txt">Ver vídeo</span></span></a>
+          <p class="ll-persona__dato">Dato importante</p>
+          <p class="ll-persona__nombre">Nombre y Apellido</p>
+          <p class="ll-label">Cargo · Centro</p>
+          <p class="ll-persona__frase">«Frase corta sobre lo que significa Llavina para la persona»</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 LO QUE NOS MUEVE · la foto grande se expande a todo el ancho con el scroll (ll-expand) -->
+  <section class="ll-fotos" aria-label="Lo que nos mueve">
+    <div class="ll-fotos__head">
+      <span class="ll-tag ll-label ll-anim-tag">LO QUE NOS MUEVE</span>
+      <h2 class="ll-h2 ll-split"><em>Cuidamos cada detalle,</em><br>porque detrás de cada coche hay una historia.</h2>
+    </div>
+    <div class="ll-foto ll-expand"><img src="assets/galeria-1.jpg" alt="Exposición de Lexus en el concesionario"></div>
+    <div class="ll-fotos__fila">
+      <div class="ll-foto ll-anim-reveal ll-parallax"><img src="assets/galeria-2.jpg" alt="Volante de un Lexus"></div>
+      <div class="ll-foto ll-anim-reveal ll-parallax"><img src="assets/galeria-3.jpg" alt="Asesores en el taller"></div>
+      <div class="ll-foto ll-anim-reveal ll-parallax"><img src="assets/galeria-4.jpg" alt="Detalle de la palanca de cambios"></div>
+    </div>
+  </section>
+
+  <!-- 08 HABLA CON UN ASESOR · las líneas de las opciones se dibujan de una en una (ll-anim-lines) -->
+  <section class="ll-asesor ll-sec" id="asesor">
+    <div class="ll-deco ll-deco--abstract ll-drift"><img src="assets/bg-abstract.png" alt=""></div>
+    <div class="ll-boxed">
+      <div class="ll-asesor__txt">
+        <span class="ll-tag ll-label ll-anim-tag">ATENCIÓN PERSONALIZADA</span>
+        <h2 class="ll-split">Cuéntanos qué necesitas.<br><em>Nosotros nos encargamos del resto.</em></h2>
+      </div>
+      <div class="ll-opciones ll-anim-lines">
+        <a class="ll-opcion" href="#"><span class="ll-opcion__txt"><small>Toyota</small><strong>Quiero un Toyota</strong></span><span>→</span></a>
+        <a class="ll-opcion" href="#"><span class="ll-opcion__txt"><small>Lexus</small><strong>Quiero un Lexus</strong></span><span>→</span></a>
+        <a class="ll-opcion" href="#"><span class="ll-opcion__txt"><small>Empresas y flotas</small><strong>Soluciones para mi empresa</strong></span><span>→</span></a>
+        <a class="ll-opcion" href="#"><span class="ll-opcion__txt"><small>Taller y postventa</small><strong>Pedir cita en el taller</strong></span><span>→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 TESTIMONIOS · carrusel. Cada testimonio = contenedor con clase ll-testimonio dentro de ll-carrusel.
+       Flechas y puntos los genera el JS. (Alternativa nativa: widget "Carrusel de testimonios" de Elementor Pro.)
+       Los testimonios 2 y 3 son textos de ejemplo hasta tener los reales. -->
+  <section class="ll-testimonios ll-sec" aria-label="Testimonios">
+    <div class="ll-deco ll-deco--ll ll-drift"><img src="assets/ll-testimonio.svg" alt=""></div>
+    <div class="ll-boxed">
+      <p class="ll-comillas ll-anim-pop" aria-hidden="true">“</p>
+      <div class="ll-carrusel" aria-roledescription="carrusel">
+        <figure class="ll-testimonio is-activo" style="margin:0">
+          <blockquote class="ll-cita">Mi abuelo compró aquí su primer coche en los 80. Hoy acabo de recoger mi tercer Toyota híbrido en Sant Cugat. En Llavina no vas a un concesionario a pelear un precio, vas a que tu asesor de toda la vida te solucione la movilidad de tu familia.</blockquote>
+          <figcaption class="ll-autor">
+            <span class="ll-avatar"><img src="assets/avatar-cliente.jpg" alt=""></span>
+            <span class="ll-autor__datos"><strong>Marc R.</strong><span class="ll-label">Cliente desde 2005 · Toyota Sant Cugat</span></span>
+          </figcaption>
+        </figure>
+        <figure class="ll-testimonio" style="margin:0">
+          <blockquote class="ll-cita">Cuando decidimos electrificar la flota de la empresa, nos sentaron con un asesor que entendía nuestros números. Doce furgonetas híbridas después, el taller nos sigue llamando por nuestro nombre.</blockquote>
+          <figcaption class="ll-autor">
+            <span class="ll-avatar" aria-hidden="true">LP</span>
+            <span class="ll-autor__datos"><strong>Laura P.</strong><span class="ll-label">Empresa cliente · Toyota Sant Just</span></span>
+          </figcaption>
+        </figure>
+        <figure class="ll-testimonio" style="margin:0">
+          <blockquote class="ll-cita">El primer Lexus que tuve lo compré en Tuset en 1996. Han pasado cuatro coches y casi treinta años, y la sensación al entrar sigue siendo la misma: te reciben como en casa.</blockquote>
+          <figcaption class="ll-autor">
+            <span class="ll-avatar" aria-hidden="true">JM</span>
+            <span class="ll-autor__datos"><strong>Jordi M.</strong><span class="ll-label">Cliente desde 1996 · Lexus Barcelona</span></span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 CENTROS · cabecera con widgets nativos; mapa + ficha + listado en un widget HTML (bloque interactivo).
+       La ficha del mapa se rellena sola con los datos del centro seleccionado en el listado. -->
+  <section class="ll-centros ll-sec" id="centros">
+    <div class="ll-boxed">
+      <div class="ll-cabecera">
+        <div class="ll-cabecera__txt">
+          <span class="ll-tag ll-label ll-anim-tag">Dónde estamos</span>
+          <h2 class="ll-h2 ll-split">Nuestros centros en Barcelona y Vallès.</h2>
+        </div>
+        <div class="ll-filtro ll-anim-up" role="group" aria-label="Filtrar centros">
+          <button class="ll-btn-txt is-activo" type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+          <button class="ll-btn-txt" type="button" data-filtro="toyota" aria-pressed="false">Toyota</button>
+          <button class="ll-btn-txt" type="button" data-filtro="lexus" aria-pressed="false">Lexus</button>
+        </div>
+      </div>
+      <div class="ll-centros__cuerpo">
+        <div class="ll-mapa ll-anim-reveal-x">
+          <img src="assets/mapa.jpg" alt="Mapa de los centros Llavina en Barcelona y el Vallès">
+          <div class="ll-pin" style="left:446px;top:529px">
+            <span class="ll-pin__pulso ll-pin__pulso--ext"></span>
+            <span class="ll-pin__pulso ll-pin__pulso--int"></span>
+            <img class="ll-pin__punto" src="assets/pin-activo.svg" alt="">
+            <div class="ll-pin__tip"><small class="ll-pin__marca">Toyota</small><strong class="ll-pin__nombre">Barcelona · París</strong><span class="ll-pin__dir">Calle París 82, Eixample</span><span class="ll-pin__serv">VN · VO · Postventa</span><a class="ll-pin__link" href="https://www.google.com/maps/search/?api=1&amp;query=Calle%20Par%C3%ADs%2082%2C%20Barcelona" target="_blank" rel="noopener">Cómo llegar →</a></div>
+          </div>
+        </div>
+        <div class="ll-listado ll-anim-stagger-x">
+          <button class="ll-centro is-activo" type="button" data-marca="toyota" data-x="446" data-y="529">
+            <span class="ll-centro__txt"><span class="ll-centro__marca">Toyota</span><span class="ll-centro__nombre">Barcelona · París</span><span class="ll-centro__dir">Calle París 82, Eixample</span><span class="ll-centro__serv">VN · VO · Postventa</span></span>
+            <span class="ll-centro__flecha">→</span>
+          </button>
+          <button class="ll-centro" type="button" data-marca="lexus" data-x="458" data-y="503">
+            <span class="ll-centro__txt"><span class="ll-centro__marca">Lexus</span><span class="ll-centro__nombre">Barcelona · Tuset</span><span class="ll-centro__dir">Calle Tuset 23-25, Sarrià-Sant Gervasi</span><span class="ll-centro__serv">VN · Postventa</span></span>
+            <span class="ll-centro__flecha">→</span>
+          </button>
+          <button class="ll-centro" type="button" data-marca="lexus" data-x="411" data-y="511">
+            <span class="ll-centro__txt"><span class="ll-centro__marca">Lexus</span><span class="ll-centro__nombre">Barcelona · Buïgas</span><span class="ll-centro__dir">Calle Buïgas 21, Sarrià-Sant Gervasi</span><span class="ll-centro__serv">VN · VO</span></span>
+            <span class="ll-centro__flecha">→</span>
+          </button>
+          <button class="ll-centro" type="button" data-marca="toyota" data-x="264" data-y="554">
+            <span class="ll-centro__txt"><span class="ll-centro__marca">Toyota</span><span class="ll-centro__nombre">Sant Just Desvern</span><span class="ll-centro__dir">Carretera Reial 131, Sant Just Desvern</span><span class="ll-centro__serv">VN · VO · Postventa</span></span>
+            <span class="ll-centro__flecha">→</span>
+          </button>
+          <button class="ll-centro" type="button" data-marca="lexus" data-x="344" data-y="74">
+            <span class="ll-centro__txt"><span class="ll-centro__marca">Lexus</span><span class="ll-centro__nombre">Sabadell</span><span class="ll-centro__dir">Carrer Domènech i Montaner 82-84, Sabadell</span><span class="ll-centro__serv">VN · VO · Postventa</span></span>
+            <span class="ll-centro__flecha">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <span class="ll-linea-roja" aria-hidden="true"></span>
+  </section>
+
+  <!-- 11 TRABAJA CON NOSOTROS · la foto de fondo se aleja al hacer scroll (ll-zoom-out) -->
+  <section class="ll-trabaja ll-sec" id="trabaja">
+    <div class="ll-trabaja__bg ll-zoom-out"><img src="assets/trabaja.jpg" alt=""></div>
+    <div class="ll-deco ll-deco--abstract"><img src="assets/bg-abstract.png" alt=""></div>
+    <div class="ll-boxed">
+      <span class="ll-tag ll-label ll-anim-tag">Trabaja con nosotros</span>
+      <h2 class="ll-split">Únete a la familia Motor Llavina.<br>Lorem ipsum si amet.</h2>
+      <a class="ll-btn ll-btn--primario ll-magnetic ll-anim-up" href="#">Contacta con nosotros <span class="ll-flecha">→</span></a>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER · Theme Builder > Pie de página -->
+<footer class="ll-footer ll-sec">
+  <div class="ll-boxed">
+    <div class="ll-footer__cols ll-anim-stagger">
+      <div class="ll-footer__col">
+        <p class="ll-label">Grupo Llavina</p>
+        <a class="ll-label" href="#historia">Nuestra historia</a>
+        <a class="ll-label" href="#equipo">El equipo</a>
+        <a class="ll-label" href="#centros">Nuestros centros</a>
+      </div>
+      <div class="ll-footer__col">
+        <p class="ll-label">Particulares</p>
+        <a class="ll-label" href="#">Toyota</a>
+        <a class="ll-label" href="#">Lexus</a>
+      </div>
+      <div class="ll-footer__col">
+        <p class="ll-label">Empresas</p>
+        <a class="ll-label" href="#">Toyota Empresas</a>
+        <a class="ll-label" href="#">Lexus Empresas</a>
+      </div>
+      <div class="ll-footer__col">
+        <p class="ll-label">Contacto</p>
+        <p class="ll-label">Tel. 93 000 00 00</p>
+        <p class="ll-label ll-lower">info@motorllavina.com</p>
+        <div class="ll-redes">
+          <a href="#" aria-label="LinkedIn"><img src="assets/rs-linkedin.svg" alt=""></a>
+          <a href="#" aria-label="Instagram"><img src="assets/rs-instagram.svg" alt=""></a>
+          <a href="#" aria-label="YouTube"><img src="assets/rs-youtube.svg" alt=""></a>
+        </div>
+      </div>
+    </div>
+    <div class="ll-footer__bottom">
+      <div class="ll-footer__marca">
+        <img src="assets/logo.png" alt="Llavina">
+        <p class="ll-label">© 2026 Grupo Llavina</p>
+      </div>
+      <p class="ll-label ll-footer__legal">Aviso legal   ·   Privacidad   ·   Cookies</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Botón flotante ¿Hablamos? (widget con Posición: Fija). Clase: ll-flotante -->
+<a class="ll-hablamos ll-flotante ll-magnetic" href="#asesor"><span class="ll-hablamos__ico"><img src="assets/monograma.svg" alt=""></span>¿Hablamos?</a>
+
+<!-- Librerías: en WordPress se encolan con wp_enqueue_script (mismas versiones) -->
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/llavina-animaciones.js"></script>
+</body>
+</html>
