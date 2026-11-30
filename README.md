@@ -18,3 +18,4 @@ Abrir `index.html` en el navegador.
 
 - Lenis 1.1.13
 - GSAP 3.12.5 + ScrollTrigger
+- MapLibre GL 4.7.1 (mapa de centros) con teselas vectoriales de OpenFreeMap (estilo positron, sin clave de API), repintadas con la paleta de la web

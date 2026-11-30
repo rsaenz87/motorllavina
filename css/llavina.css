@@ -266,14 +266,40 @@ html.lenis, html.lenis body { height: auto; }
 .ll-filtro button:hover { background: rgba(21,26,58,.06); }
 .ll-filtro button.is-activo { background: var(--azul-noche); color: var(--blanco); }
 .ll-centros__cuerpo { display: flex; gap: 40px; align-items: stretch; }
-.ll-mapa { position: relative; width: 720px; flex-shrink: 0; overflow: hidden; background: #e1e3e9; }
-.ll-mapa > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.ll-mapa::after { content: ""; position: absolute; inset: 0; background: rgba(21,26,58,.12); pointer-events: none; }
-.ll-pin { position: absolute; z-index: 1; width: 0; height: 0; }
+.ll-mapa { position: relative; width: 720px; min-height: 600px; flex-shrink: 0; overflow: hidden; background: #e1e3e9; }
+/* Mapa MapLibre: los colores de cada capa (agua, calles, rótulos…) se asignan en el JS con la paleta de la web */
+.ll-mapa__lienzo { position: absolute; inset: 0; background: var(--gris-claro); font-family: var(--sans); }
+/* Marcadores de todos los centros: Toyota rojo, Lexus azul */
+.ll-marcador { width: 24px; height: 24px; cursor: pointer; }
+.ll-marcador.is-activo { z-index: 2; }
+.ll-marcador__caida { display: block; width: 100%; height: 100%; }
+.ll-marcador__punto { display: block; width: 100%; height: 100%; border-radius: 50%; background: var(--rojo-senal); border: 3px solid var(--blanco); box-shadow: 0 3px 8px rgba(21,26,58,.35); transition: transform .3s, opacity .4s; }
+.ll-marcador--lexus .ll-marcador__punto { background: var(--texto-acento); }
+.ll-marcador:hover .ll-marcador__punto, .ll-marcador.is-activo .ll-marcador__punto { transform: scale(1.4); }
+.ll-marcador.is-oculto { pointer-events: none; }
+.ll-marcador.is-oculto .ll-marcador__punto { opacity: .18; transform: scale(.6); }
+/* Leyenda y controles con la tipografía y colores de la web */
+.ll-mapa__leyenda { position: absolute; right: 20px; top: 20px; z-index: 500; margin: 0; padding: 10px 14px; list-style: none; display: flex; gap: 18px; background: var(--blanco); box-shadow: 0 6px 20px rgba(21,26,58,.12); font-weight: 500; font-size: var(--fs-label-sm); letter-spacing: var(--ls-label-sm); text-transform: uppercase; }
+.ll-mapa__leyenda li { display: flex; align-items: center; gap: 8px; }
+.ll-mapa__leyenda i { width: 12px; height: 12px; border-radius: 50%; background: var(--rojo-senal); }
+.ll-mapa__leyenda i.is-lexus { background: var(--texto-acento); }
+.ll-mapa .maplibregl-ctrl-group { border-radius: 0; box-shadow: 0 6px 20px rgba(21,26,58,.12); }
+.ll-mapa .maplibregl-ctrl-bottom-right .maplibregl-ctrl { margin: 0 20px 20px 0; }
+.ll-mapa .maplibregl-ctrl-group button { width: 40px; height: 40px; transition: background-color .25s; }
+.ll-mapa .maplibregl-ctrl-group button + button { border-top-color: var(--linea); }
+.ll-mapa .maplibregl-ctrl-group button:hover { background: var(--gris-seleccion); }
+.ll-mapa .maplibregl-ctrl-attrib { background: rgba(255,255,255,.75); color: var(--texto-secundario); font: 10px/1.6 var(--sans); }
+.ll-mapa .maplibregl-ctrl-attrib a { color: var(--texto-acento); }
+.ll-pin { position: absolute; z-index: 600; width: 0; height: 0; pointer-events: none; visibility: hidden; opacity: 0; transition: opacity .25s, visibility .25s; }
+.ll-pin.is-visible { visibility: visible; opacity: 1; }
+.ll-pin.is-toyota .ll-pin__pulso { background: rgba(200,16,46,.14); }
+.ll-pin.is-lexus .ll-pin__pulso { background: rgba(47,55,132,.16); }
+.ll-pin.is-visible .ll-pin__tip { pointer-events: auto; }
+.ll-pin__tip { margin-left: var(--ll-tip-dx, 0px); }
+.ll-pin__tip::after { margin-left: calc(-1 * var(--ll-tip-dx, 0px)); }
 .ll-pin__pulso { position: absolute; border-radius: 50%; background: rgba(21,26,58,.1); }
 .ll-pin__pulso--ext { width: 96px; height: 96px; left: -48px; top: -48px; }
 .ll-pin__pulso--int { width: 56px; height: 56px; left: -28px; top: -28px; }
-.ll-pin__punto { position: absolute; left: -27px; top: -23px; width: 54px; height: 54px; max-width: none; }
 /* Ficha del centro dentro del mapa (se rellena desde el listado; en Elementor va en el mismo widget HTML) */
 .ll-pin__tip { position: absolute; left: 0; top: -50px; transform: translate(-50%, -100%); width: 300px; padding: 18px 20px; background: var(--blanco); box-shadow: 0 12px 32px rgba(21,26,58,.2); display: flex; flex-direction: column; gap: 4px; }
 .ll-pin__tip small { font-weight: 500; font-size: var(--fs-label-sm); letter-spacing: var(--ls-label-sm); text-transform: uppercase; color: var(--texto-acento); }

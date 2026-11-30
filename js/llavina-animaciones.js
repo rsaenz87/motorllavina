@@ -231,7 +231,7 @@
     gsap.from(el.children, { x: 80, autoAlpha: 0, duration: 1.3, ease: 'expo.out', stagger: .09, scrollTrigger: { trigger: el, start: 'top 80%', once: true } });
   });
   var revelar = function (el, desde) {
-    var interior = el.querySelector('img');
+    var interior = el.querySelector('.ll-mapa__lienzo') || el.querySelector('img');
     var tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
     tl.fromTo(el, { clipPath: desde }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.6, ease: 'expo.inOut' }, 0);
     if (interior && !el.classList.contains('ll-parallax')) tl.from(interior, { scale: 1.3, duration: 2, ease: 'expo.out' }, .2);
@@ -337,12 +337,7 @@
     gsap.fromTo(el, { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 90%', end: 'bottom 60%', scrub: true } });
   });
 
-  /* ---------- Mapa: el pin cae con rebote y late ---------- */
-  var pin = document.querySelector('.ll-pin');
-  if (pin) {
-    gsap.from(pin.querySelector('.ll-pin__punto'), { y: -120, autoAlpha: 0, duration: 1.1, ease: 'bounce.out', scrollTrigger: { trigger: pin.parentNode, start: 'top 60%', once: true } });
-    gsap.from(pin.querySelector('.ll-pin__tip'), { y: 20, autoAlpha: 0, duration: .8, ease: 'back.out(2)', delay: .9, scrollTrigger: { trigger: pin.parentNode, start: 'top 60%', once: true } });
-  }
+  /* ---------- Mapa: el pulso del centro señalado late (la ficha la controla el bloque de Centros) ---------- */
   $('.ll-pin__pulso').forEach(function (el, i) {
     gsap.fromTo(el, { scale: .6, opacity: 1 }, { scale: 1.15, opacity: .35, duration: 2.4, ease: 'power1.out', repeat: -1, delay: i * .4 });
   });
@@ -371,53 +366,181 @@
 })();
 
 /* ==========================================================================
-   Centros: filtro + selección en el mapa (va dentro del widget HTML del bloque)
+   Centros: mapa MapLibre + filtro + selección (va dentro del widget HTML del bloque)
+   - Cada .ll-centro del listado lleva data-marca, data-lat y data-lng: de ahí salen
+     los marcadores (todos visibles a la vez) y la ficha del mapa.
+   - Mapa vectorial de OpenFreeMap (sin clave de API); PALETA pinta cada capa con los
+     colores globales de la web.
    ========================================================================== */
 (function () {
   'use strict';
   var bloque = document.querySelector('.ll-centros');
   if (!bloque) return;
   var pin = bloque.querySelector('.ll-pin');
+  var lienzo = bloque.querySelector('.ll-mapa__lienzo');
   var centros = Array.prototype.slice.call(bloque.querySelectorAll('.ll-centro'));
   var botones = Array.prototype.slice.call(bloque.querySelectorAll('[data-filtro]'));
-  if (!pin || !centros.length) return;
+  if (!pin || !lienzo || !centros.length || !window.maplibregl) return;
+  var tip = pin.querySelector('.ll-pin__tip');
+  var activo = null;
 
+  // Colores de la web aplicados a las capas del estilo "positron"
+  var PALETA = {
+    fondo: '#f2f3f6', zonas: '#eceef4', verde: '#e5e7f0', edificios: '#e3e5ee',
+    agua: '#d3d8f0', calles: '#ffffff', principales: '#ffffff', bordePrincipales: '#d9dce8',
+    autopistas: '#c3c8e6', bordeAutopistas: '#a9b0d6', tren: '#d2d5e2', limites: '#8c93c4',
+    texto: '#5c6070', textoCiudad: '#151a3a', halo: '#f2f3f6'
+  };
+  function pintar(m) {
+    m.getStyle().layers.forEach(function (l) {
+      var id = l.id, set = function (prop, v) { try { m.setPaintProperty(id, prop, v); } catch (e) {} };
+      if (/shield|airport|aeroway|ice|glacier/.test(id)) return m.setLayoutProperty(id, 'visibility', 'none');
+      if (l.type === 'background') return set('background-color', PALETA.fondo);
+      if (/^water$/.test(id)) return set('fill-color', PALETA.agua);
+      if (/^waterway$/.test(id)) return set('line-color', PALETA.agua);
+      if (/park|wood/.test(id)) return set('fill-color', PALETA.verde);
+      if (/residential/.test(id)) return set('fill-color', PALETA.zonas);
+      if (/building/.test(id)) return set('fill-color', PALETA.edificios);
+      if (/motorway.*casing/.test(id)) return set('line-color', PALETA.bordeAutopistas);
+      if (/motorway/.test(id)) return set('line-color', PALETA.autopistas);
+      if (/major.*casing/.test(id)) return set('line-color', PALETA.bordePrincipales);
+      if (/major/.test(id)) return set('line-color', PALETA.principales);
+      if (/minor|path|pier/.test(id) && l.type === 'line') return set('line-color', PALETA.calles);
+      if (/rail/.test(id)) return set('line-color', PALETA.tren);
+      if (/boundary/.test(id)) return set('line-color', PALETA.limites);
+      if (l.type === 'symbol') {
+        set('text-color', /city|town/.test(id) ? PALETA.textoCiudad : PALETA.texto);
+        set('text-halo-color', PALETA.halo);
+        set('text-halo-width', 1.5);
+      }
+    });
+  }
+
+  var lngLat = function (c) { return [+c.dataset.lng, +c.dataset.lat]; };
+  var limites = function (lista) {
+    var b = new maplibregl.LngLatBounds();
+    lista.forEach(function (c) { b.extend(lngLat(c)); });
+    return b;
+  };
+  var encuadre = { top: 90, bottom: 80, left: 80, right: 80 };
+  var mapa = new maplibregl.Map({
+    container: lienzo,
+    style: 'https://tiles.openfreemap.org/styles/positron',
+    bounds: limites(centros), fitBoundsOptions: { padding: encuadre },
+    scrollZoom: false, dragRotate: false, pitchWithRotate: false, touchPitch: false,
+    attributionControl: { compact: false }
+  });
+  mapa.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
+  mapa.touchZoomRotate.disableRotation();
+  mapa.on('style.load', function () { pintar(mapa); });
+
+  // Un marcador por centro (Toyota rojo, Lexus azul)
+  centros.forEach(function (c) {
+    var el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'll-marcador ll-marcador--' + c.dataset.marca;
+    el.setAttribute('aria-label', c.querySelector('.ll-centro__nombre').textContent);
+    el.innerHTML = '<span class="ll-marcador__caida"><span class="ll-marcador__punto"></span></span>';
+    el.addEventListener('mouseenter', function () { activar(c); });
+    el.addEventListener('mouseleave', ocultarLuego);
+    el.addEventListener('focus', function () { activar(c); });
+    el.addEventListener('blur', ocultarLuego);
+    el.addEventListener('click', function () { activar(c); });   // pantallas táctiles
+    c._marcador = el;
+    new maplibregl.Marker({ element: el }).setLngLat(lngLat(c)).addTo(mapa);
+  });
+
+  // Coloca el pin activo (pulso + punto + ficha) sobre el marcador del centro activo
+  function colocar(animar) {
+    if (!activo) return;
+    var p = mapa.project(lngLat(activo));
+    var w = lienzo.clientWidth;
+    var abajo = p.y < 230;   // cerca del borde superior, la ficha se abre hacia abajo
+    pin.classList.toggle('is-abajo', abajo);
+    if (window.gsap) gsap.set(tip, { xPercent: -50, yPercent: abajo ? 0 : -100 });   // GSAP controla el transform de la ficha
+    var dx = p.x < 166 ? 166 - p.x : (p.x > w - 166 ? w - 166 - p.x : 0);   // la ficha no se sale por los lados
+    pin.style.setProperty('--ll-tip-dx', dx + 'px');
+    if (animar && window.gsap) gsap.to(pin, { left: p.x, top: p.y, duration: .8, ease: 'expo.out', overwrite: true });
+    else { if (window.gsap) gsap.killTweensOf(pin, 'left,top'); pin.style.left = p.x + 'px'; pin.style.top = p.y + 'px'; }
+  }
+  mapa.on('move', function () { colocar(false); });
+
+  // Ningún centro seleccionado por defecto: la ficha solo aparece al pasar por encima
+  // de un punto del mapa o de un centro del listado, y se oculta al salir.
+  var temporizador = null;
+  function cancelarOcultar() { clearTimeout(temporizador); }
+  function ocultarLuego() { cancelarOcultar(); temporizador = setTimeout(ocultar, 220); }   // margen para llegar a la ficha
+  function ocultar() {
+    if (!activo) return;
+    activo._marcador.classList.remove('is-activo');
+    activo.classList.remove('is-activo');
+    activo = null;
+    pin.classList.remove('is-visible');
+  }
   function activar(c) {
-    if (c.classList.contains('is-activo') && pin.dataset.x === c.dataset.x) return;
-    centros.forEach(function (o) { o.classList.toggle('is-activo', o === c); });
-    var tip = bloque.querySelector('.ll-pin__tip');
+    cancelarOcultar();
+    if (c === activo) return;
+    var yaVisible = !!activo;
+    if (activo) { activo.classList.remove('is-activo'); activo._marcador.classList.remove('is-activo'); }
+    activo = c;
+    c.classList.add('is-activo');
+    c._marcador.classList.add('is-activo');
+    pin.classList.remove('is-toyota', 'is-lexus');
+    pin.classList.add('is-' + c.dataset.marca, 'is-visible');
     var dato = function (sel) { var n = c.querySelector(sel); return n ? n.textContent : ''; };
     // La ficha del mapa copia los datos del centro del listado: no hay que introducirlos dos veces
-    bloque.querySelector('.ll-pin__marca').textContent = dato('.ll-centro__marca');
-    bloque.querySelector('.ll-pin__nombre').textContent = dato('.ll-centro__nombre');
-    bloque.querySelector('.ll-pin__dir').textContent = dato('.ll-centro__dir');
-    bloque.querySelector('.ll-pin__serv').textContent = dato('.ll-centro__serv');
-    bloque.querySelector('.ll-pin__link').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(dato('.ll-centro__dir'));
-    var x = +c.dataset.x, y = +c.dataset.y;
-    pin.classList.toggle('is-abajo', y < 300);   // cerca del borde superior, la ficha se abre hacia abajo
-    pin.dataset.x = c.dataset.x;
-    if (window.gsap) {
-      gsap.to(pin, { left: x, top: y, duration: .8, ease: 'expo.out', overwrite: true });
-      gsap.fromTo(pin.querySelector('.ll-pin__punto'), { y: -14 }, { y: 0, duration: .7, ease: 'bounce.out' });
-      gsap.fromTo(tip, { y: 10, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .5, ease: 'back.out(2)', delay: .15 });
-    } else { pin.style.left = x + 'px'; pin.style.top = y + 'px'; }
+    pin.querySelector('.ll-pin__marca').textContent = dato('.ll-centro__marca');
+    pin.querySelector('.ll-pin__nombre').textContent = dato('.ll-centro__nombre');
+    pin.querySelector('.ll-pin__dir').textContent = dato('.ll-centro__dir');
+    pin.querySelector('.ll-pin__serv').textContent = dato('.ll-centro__serv');
+    pin.querySelector('.ll-pin__link').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(dato('.ll-centro__dir'));
+    colocar(yaVisible);   // si ya había una ficha abierta, se desliza; si no, aparece en su sitio
+    if (window.gsap) gsap.fromTo(tip, { y: 10, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .45, ease: 'back.out(2)', overwrite: true });
   }
-  pin.dataset.x = centros[0].dataset.x;
+  if (window.gsap) gsap.set(tip, { x: 0, y: 0, xPercent: -50, yPercent: -100 });
+  tip.addEventListener('mouseenter', cancelarOcultar);
+  tip.addEventListener('mouseleave', ocultarLuego);
+  tip.addEventListener('focusin', cancelarOcultar);
+  tip.addEventListener('focusout', ocultarLuego);
+
+  // Entrada: los marcadores caen uno a uno al llegar al bloque
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.from(centros.map(function (c) { return c._marcador.firstChild; }), {
+      y: -80, autoAlpha: 0, duration: 1, ease: 'bounce.out', stagger: .12,
+      scrollTrigger: { trigger: lienzo, start: 'top 60%', once: true }
+    });
+  }
+
   centros.forEach(function (c) {
     c.addEventListener('mouseenter', function () { activar(c); });
+    c.addEventListener('mouseleave', ocultarLuego);
     c.addEventListener('focus', function () { activar(c); });
+    c.addEventListener('blur', ocultarLuego);
     c.addEventListener('click', function () { activar(c); });
   });
   botones.forEach(function (b) {
     b.addEventListener('click', function () {
       var f = b.dataset.filtro;
       botones.forEach(function (o) { var on = o === b; o.classList.toggle('is-activo', on); o.setAttribute('aria-pressed', on); });
-      var visibles = centros.filter(function (c) { var ok = f === 'todos' || c.dataset.marca === f; c.hidden = !ok; return ok; });
+      var visibles = centros.filter(function (c) {
+        var ok = f === 'todos' || c.dataset.marca === f;
+        c.hidden = !ok;
+        c._marcador.classList.toggle('is-oculto', !ok);
+        return ok;
+      });
       if (window.gsap) gsap.fromTo(visibles, { x: 40, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: .6, ease: 'expo.out', stagger: .06 });
-      if (visibles.length && !visibles.some(function (c) { return c.classList.contains('is-activo'); })) activar(visibles[0]);
+      if (activo && visibles.indexOf(activo) < 0) ocultar();
+      if (visibles.length) mapa.fitBounds(limites(visibles), { padding: encuadre, maxZoom: 14, duration: 1200 });
       if (window.ScrollTrigger) ScrollTrigger.refresh();
     });
   });
+
+  // El alto del bloque cambia con el filtro y al cargar fuentes/imágenes
+  if (window.ResizeObserver) new ResizeObserver(function () {
+    mapa.resize();
+    mapa.fitBounds(limites(centros.filter(function (c) { return !c.hidden; })), { padding: encuadre, maxZoom: 14, duration: 0 });
+    colocar(false);
+  }).observe(lienzo);
 })();
 
 /* ==========================================================================

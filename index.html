@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
 <link rel="stylesheet" href="css/llavina.css">
 </head>
 <body>
@@ -277,32 +278,34 @@
       </div>
       <div class="ll-centros__cuerpo">
         <div class="ll-mapa ll-anim-reveal-x">
-          <img src="assets/mapa.jpg" alt="Mapa de los centros Llavina en Barcelona y el Vallès">
-          <div class="ll-pin" style="left:446px;top:529px">
+          <!-- Mapa vectorial real (MapLibre + OpenFreeMap, sin clave) con los colores de la web: se pintan en js/llavina-animaciones.js.
+               Los marcadores se crean desde el listado (data-lat / data-lng): todos visibles a la vez. -->
+          <div class="ll-mapa__lienzo" role="region" aria-label="Mapa de los centros Llavina en Barcelona y el Vallès"></div>
+          <ul class="ll-mapa__leyenda" aria-hidden="true"><li><i class="is-toyota"></i>Toyota</li><li><i class="is-lexus"></i>Lexus</li></ul>
+          <div class="ll-pin">
             <span class="ll-pin__pulso ll-pin__pulso--ext"></span>
             <span class="ll-pin__pulso ll-pin__pulso--int"></span>
-            <img class="ll-pin__punto" src="assets/pin-activo.svg" alt="">
             <div class="ll-pin__tip"><small class="ll-pin__marca">Toyota</small><strong class="ll-pin__nombre">Barcelona · París</strong><span class="ll-pin__dir">Calle París 82, Eixample</span><span class="ll-pin__serv">VN · VO · Postventa</span><a class="ll-pin__link" href="https://www.google.com/maps/search/?api=1&amp;query=Calle%20Par%C3%ADs%2082%2C%20Barcelona" target="_blank" rel="noopener">Cómo llegar →</a></div>
           </div>
         </div>
         <div class="ll-listado ll-anim-stagger-x">
-          <button class="ll-centro is-activo" type="button" data-marca="toyota" data-x="446" data-y="529">
+          <button class="ll-centro" type="button" data-marca="toyota" data-lat="41.3880" data-lng="2.1458">
             <span class="ll-centro__txt"><span class="ll-centro__marca">Toyota</span><span class="ll-centro__nombre">Barcelona · París</span><span class="ll-centro__dir">Calle París 82, Eixample</span><span class="ll-centro__serv">VN · VO · Postventa</span></span>
             <span class="ll-centro__flecha">→</span>
           </button>
-          <button class="ll-centro" type="button" data-marca="lexus" data-x="458" data-y="503">
+          <button class="ll-centro" type="button" data-marca="lexus" data-lat="41.3962" data-lng="2.1508">
             <span class="ll-centro__txt"><span class="ll-centro__marca">Lexus</span><span class="ll-centro__nombre">Barcelona · Tuset</span><span class="ll-centro__dir">Calle Tuset 23-25, Sarrià-Sant Gervasi</span><span class="ll-centro__serv">VN · Postventa</span></span>
             <span class="ll-centro__flecha">→</span>
           </button>
-          <button class="ll-centro" type="button" data-marca="lexus" data-x="411" data-y="511">
+          <button class="ll-centro" type="button" data-marca="lexus" data-lat="41.3938" data-lng="2.1313">
             <span class="ll-centro__txt"><span class="ll-centro__marca">Lexus</span><span class="ll-centro__nombre">Barcelona · Buïgas</span><span class="ll-centro__dir">Calle Buïgas 21, Sarrià-Sant Gervasi</span><span class="ll-centro__serv">VN · VO</span></span>
             <span class="ll-centro__flecha">→</span>
           </button>
-          <button class="ll-centro" type="button" data-marca="toyota" data-x="264" data-y="554">
+          <button class="ll-centro" type="button" data-marca="toyota" data-lat="41.3797" data-lng="2.0553">
             <span class="ll-centro__txt"><span class="ll-centro__marca">Toyota</span><span class="ll-centro__nombre">Sant Just Desvern</span><span class="ll-centro__dir">Carretera Reial 131, Sant Just Desvern</span><span class="ll-centro__serv">VN · VO · Postventa</span></span>
             <span class="ll-centro__flecha">→</span>
           </button>
-          <button class="ll-centro" type="button" data-marca="lexus" data-x="344" data-y="74">
+          <button class="ll-centro" type="button" data-marca="lexus" data-lat="41.5314" data-lng="2.1038">
             <span class="ll-centro__txt"><span class="ll-centro__marca">Lexus</span><span class="ll-centro__nombre">Sabadell</span><span class="ll-centro__dir">Carrer Domènech i Montaner 82-84, Sabadell</span><span class="ll-centro__serv">VN · VO · Postventa</span></span>
             <span class="ll-centro__flecha">→</span>
           </button>
@@ -373,6 +376,7 @@
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
 <script src="js/llavina-animaciones.js"></script>
 </body>
 </html>
